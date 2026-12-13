@@ -342,51 +342,8 @@ flowchart TD
 
 ## 📂 Project Structure
 
-The following is an illustrative project structure. Actual package and folder names may vary depending on the implementation.
-
-```text
-smartcity360/
-│
-├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/smartcity360/
-│       │       │
-│       │       ├── composite/
-│       │       │   ├── EnergyComponent.java
-│       │       │   ├── SmartMeter.java
-│       │       │   └── GridComposite.java
-│       │       │
-│       │       ├── decorator/
-│       │       │   ├── TariffCalculator.java
-│       │       │   ├── BaseTariffCalculator.java
-│       │       │   ├── TariffDecorator.java
-│       │       │   ├── PeakHourDecorator.java
-│       │       │   ├── GreenEnergyDiscountDecorator.java
-│       │       │   └── TaxDecorator.java
-│       │       │
-│       │       ├── service/
-│       │       │   └── EJB Services
-│       │       │
-│       │       └── servlet/
-│       │           └── Jakarta Servlets
-│       │
-│       └── webapp/
-│           ├── WEB-INF/
-│           ├── css/
-│           ├── js/
-│           ├── images/
-│           └── index.jsp
-│
-├── screenshots/
-│
-├── pom.xml
-├── README.md
-└── .gitignore
-```
-
----
-
+The following is an illustrative project structure. Actual package and folder names may vary depending on the implementation.<br>
+<img src = "Screenshots/img.png">
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -430,34 +387,6 @@ mvn clean package
 Deploy the generated WAR artifact from the `target/` directory to a compatible Jakarta EE application server.
 
 Start the application server and access Smartcity360 through the configured application URL.
-
----
-
-## 📸 Application Screenshots
-
-Screenshots will be added here to showcase the application's user interface and functionality.
-
-### 1. Operator Dashboard
-
-![Smartcity360 Operator Dashboard](screenshots/dashboard.png)
-
-### 2. Energy Consumption Monitoring
-
-![Energy Consumption Monitoring](screenshots/energy-monitoring.png)
-
-### 3. Hierarchical Grid Management
-
-![Hierarchical Grid Management](screenshots/grid-management.png)
-
-### 4. Dynamic Tariff Calculation
-
-![Dynamic Tariff Calculation](screenshots/tariff-calculation.png)
-
-### 5. Billing Breakdown
-
-![Energy Billing Breakdown](screenshots/billing-breakdown.png)
-
-> Replace the sample screenshot paths with your actual application screenshots. Create a `screenshots` folder in the repository and upload the corresponding images.
 
 ---
 
