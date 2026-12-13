@@ -1,0 +1,50 @@
+@startuml partA_decorator
+title Part A - Decorator Pattern : Secure Data Streams
+skinparam classAttributeIconSize 0
+
+interface DataStream <<Component>> {
+  + transmit(data : String) : String
+  + describe() : String
+}
+
+class EnergyMeterStream <<ConcreteComponent>> {
+  - meterId : String
+  + transmit(data : String) : String
+  + describe() : String
+}
+
+abstract class StreamDecorator <<Decorator>> {
+  # wrapped : DataStream
+  # StreamDecorator(wrapped : DataStream)
+  # {abstract} layerName() : String
+  + describe() : String
+}
+
+class AuthenticationDecorator <<ConcreteDecorator>> {
+  - token : String
+  - authorisedTokens : Set<String>
+  - signingSecret : String
+  + transmit(data : String) : String
+  + {static} verify(message : String, secret : String) : boolean
+  + {static} payloadOf(message : String) : String
+}
+
+class CompressionDecorator <<ConcreteDecorator>> {
+  + transmit(data : String) : String
+  + {static} compress(data : String) : String
+  + {static} decompress(payload : String) : String
+}
+
+class EncryptionDecorator <<ConcreteDecorator>> {
+  - key : SecretKeySpec
+  + transmit(data : String) : String
+  + {static} decrypt(payload : String, passphrase : String) : String
+}
+
+DataStream <|.. EnergyMeterStream
+DataStream <|.. StreamDecorator
+StreamDecorator o-- "1" DataStream : wraps
+StreamDecorator <|-- AuthenticationDecorator
+StreamDecorator <|-- CompressionDecorator
+StreamDecorator <|-- EncryptionDecorator
+@enduml

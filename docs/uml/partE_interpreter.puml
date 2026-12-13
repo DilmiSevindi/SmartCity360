@@ -1,0 +1,79 @@
+@startuml partE_interpreter
+title Part E - Interpreter Pattern : City Policy DSL
+skinparam classAttributeIconSize 0
+
+class Context <<Context>> {
+  - values : Map<String, Double>
+  + set(name : String, value : double) : Context
+  + get(name : String) : double
+}
+
+interface Expression <<AbstractExpression>> {
+  + interpret(ctx : Context) : boolean
+}
+
+interface ValueExpression <<AbstractExpression>> {
+  + evaluate(ctx : Context) : double
+}
+
+class NumberExpression <<TerminalExpression>> {
+  - value : double
+}
+class VariableExpression <<TerminalExpression>> {
+  - name : String
+}
+
+class ComparisonExpression <<NonTerminal>> {
+  - left : ValueExpression
+  - operator : Operator
+  - right : ValueExpression
+}
+class BetweenExpression <<NonTerminal>> {
+  - value : ValueExpression
+  - low : ValueExpression
+  - high : ValueExpression
+}
+class AndExpression <<NonTerminal>> {
+  - left : Expression
+  - right : Expression
+}
+class OrExpression <<NonTerminal>> {
+  - left : Expression
+  - right : Expression
+}
+class NotExpression <<NonTerminal>> {
+  - inner : Expression
+}
+
+class RuleParser <<Client helper>> {
+  + {static} parse(source : String) : Expression
+}
+
+class CityPolicy {
+  - name : String
+  - source : String
+  - rule : Expression
+  + isSatisfiedBy(ctx : Context) : boolean
+  + syntaxTree() : String
+}
+
+ValueExpression <|.. NumberExpression
+ValueExpression <|.. VariableExpression
+Expression <|.. ComparisonExpression
+Expression <|.. BetweenExpression
+Expression <|.. AndExpression
+Expression <|.. OrExpression
+Expression <|.. NotExpression
+
+ComparisonExpression o-- "2" ValueExpression
+BetweenExpression o-- "3" ValueExpression
+AndExpression o-- "2" Expression
+OrExpression o-- "2" Expression
+NotExpression o-- "1" Expression
+
+CityPolicy o-- Expression
+CityPolicy ..> RuleParser : compiles DSL with
+RuleParser ..> Expression : builds tree of
+Expression ..> Context : reads
+ValueExpression ..> Context : reads
+@enduml

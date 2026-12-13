@@ -1,0 +1,51 @@
+@startuml partD_flyweight
+title Part D - Flyweight Pattern : Smart Street Lights
+skinparam classAttributeIconSize 0
+
+class StreetLightType <<Flyweight (immutable record)>> {
+  + model : String
+  + wattage : int
+  + lumens : int
+  + colorTemperatureK : int
+  + dimmingSchedule : String
+  + describe() : String
+}
+
+class StreetLightFactory <<FlyweightFactory>> {
+  - cache : Map<String, StreetLightType>
+  - requests : int
+  + getType(model, wattage, lumens, colorTempK, schedule) : StreetLightType
+  + typeCount() : int
+  + requestCount() : int
+}
+
+class StreetLight <<Context>> {
+  - id : int
+  - latitude : double
+  - longitude : double
+  - on : boolean
+  - type : StreetLightType
+  + switchOn() : void
+  + switchOff() : void
+  + status() : String
+}
+
+class MemoryBenchmark <<Client / measurement>> {
+  + {static} compare(count : int) : Result
+}
+
+StreetLightFactory o-- "0..*" StreetLightType : cache
+StreetLight --> "1 (shared)" StreetLightType : intrinsic state
+MemoryBenchmark ..> StreetLightFactory
+MemoryBenchmark ..> StreetLight
+
+note bottom of StreetLight
+  Extrinsic (unique) state:
+  id, latitude, longitude, on/off
+end note
+note bottom of StreetLightType
+  Intrinsic (shared) state:
+  model, wattage, lumens,
+  colour temperature, schedule
+end note
+@enduml

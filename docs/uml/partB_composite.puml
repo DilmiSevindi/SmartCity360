@@ -1,0 +1,47 @@
+@startuml partB_composite
+title Part B - Composite Pattern : Hierarchical Smart Zones
+skinparam classAttributeIconSize 0
+
+interface CityComponent <<Component>> {
+  + getName() : String
+  + shutdownPower() : void
+  + reportUsage() : double
+  + isPoweredOn() : boolean
+  + display(indent : String) : void
+}
+
+class Building <<Leaf>> {
+  - name : String
+  - usageKwh : double
+  - powered : boolean
+  + shutdownPower() : void
+  + reportUsage() : double
+}
+
+class CityZone <<Composite>> {
+  - name : String
+  - level : ZoneLevel
+  - children : List<CityComponent>
+  + add(child : CityComponent) : CityZone
+  + remove(child : CityComponent) : void
+  + getChildren() : List<CityComponent>
+  + shutdownPower() : void
+  + reportUsage() : double
+}
+
+enum ZoneLevel {
+  CITY
+  DISTRICT
+  STREET
+}
+
+CityComponent <|.. Building
+CityComponent <|.. CityZone
+CityZone o-- "0..*" CityComponent : children
+CityZone --> ZoneLevel
+
+note right of CityZone::shutdownPower
+  for (child : children)
+      child.shutdownPower()
+end note
+@enduml

@@ -1,0 +1,49 @@
+@startuml partC_chain
+title Part C - Chain of Responsibility : Complaint Escalation
+skinparam classAttributeIconSize 0
+
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+class Complaint {
+  - id : int
+  - resident : String
+  - description : String
+  - severity : Severity
+  - trail : List<String>
+  - resolvedBy : String
+  + getSeverity() : Severity
+  + isResolved() : boolean
+  + getTrail() : List<String>
+}
+
+abstract class ComplaintHandler <<Handler>> {
+  - next : ComplaintHandler
+  + setNext(next : ComplaintHandler) : ComplaintHandler
+  + {final} handle(c : Complaint) : boolean
+  # {abstract} role() : String
+  # {abstract} maxSeverity() : Severity
+  # {abstract} resolution(c : Complaint) : String
+}
+
+class LocalStaffHandler <<ConcreteHandler>> {
+  # maxSeverity() : LOW
+}
+class SupervisorHandler <<ConcreteHandler>> {
+  # maxSeverity() : MEDIUM
+}
+class CityManagerHandler <<ConcreteHandler>> {
+  # maxSeverity() : CRITICAL
+}
+
+ComplaintHandler o--> "0..1 next" ComplaintHandler
+ComplaintHandler <|-- LocalStaffHandler
+ComplaintHandler <|-- SupervisorHandler
+ComplaintHandler <|-- CityManagerHandler
+ComplaintHandler ..> Complaint : handles
+Complaint --> Severity
+@enduml
